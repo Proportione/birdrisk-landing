@@ -8,7 +8,7 @@
 
 <!-- Open Graph / social -->
 <meta property="og:title" content="BirdRisk — the bird-strike risk layer your EFB doesn't have" />
-<meta property="og:description" content="Live bird-strike risk for VFR &amp; GA pilots on Android and iPhone — and every reading shows the reasons behind it. Free in Spain &amp; Portugal." />
+<meta property="og:description" content="Live bird-strike risk for VFR &amp; GA pilots on Android and iPhone — tap any area to see the main reasons behind it. Free in Spain &amp; Portugal." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://birdrisk.com/" />
 <meta property="og:locale" content="en_GB" />
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="BirdRisk on a phone: bird-strike risk over Spain in flight, on terrain and satellite maps." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="BirdRisk — the bird-strike risk layer your EFB doesn't have" />
-<meta name="twitter:description" content="Live bird-strike risk for VFR &amp; GA pilots on Android and iPhone — and every reading shows the reasons behind it. Free in Spain &amp; Portugal." />
+<meta name="twitter:description" content="Live bird-strike risk for VFR &amp; GA pilots on Android and iPhone — tap any area to see the main reasons behind it. Free in Spain &amp; Portugal." />
 <meta name="twitter:image" content="https://birdrisk.com/assets/og-cover.jpg" />
 
 <link rel="canonical" href="https://birdrisk.com/" />
@@ -507,6 +507,7 @@
   .evidence .receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
   .evidence .receipt dt { font-size: .74rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
   .evidence .receipt dd { margin: 0; font-size: .84rem; color: #e2e8f0; }
+  .evidence .receipt dd + dd { grid-column: 2; }
   .evidence .receipt .r-note {
     margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(226,232,240,.16);
     font-size: .76rem; color: #94a3b8; font-family: var(--font-ui);
@@ -554,7 +555,7 @@
     "https://play.google.com/store/apps/details?id=com.birdrisk.app",
     "https://apps.apple.com/es/app/birdrisk-bird-strike-risk/id6781404164"
   ],
-  "description": "BirdRisk puts bird-strike risk on the map — the layer your EFB doesn't have. It turns open and scientific data into a single, glanceable bird-strike risk field over the terrain you fly, and shows the reasons behind every reading. It informs; it does not advise.",
+  "description": "BirdRisk puts bird-strike risk on the map — the layer your EFB doesn't have. It turns open and scientific data into a single, glanceable bird-strike risk field over the terrain you fly, and names the main reasons behind an area's risk. It informs; it does not advise.",
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "offers": {
@@ -783,8 +784,8 @@
 <section class="evidence" id="evidence">
   <div class="wrap">
     <span class="tag">Not a black box</span>
-    <h2>Every reading shows its reasons.</h2>
-    <p class="lead">Most tools hand you a number and ask you to trust it. Tap any area in BirdRisk and the card names what is driving the level there: a griffon vulture concentration, a wetland or reservoir nearby, a seabird colony, a landfill, power lines. The level is yours to judge, not just ours to assert.</p>
+    <h2>Tap any area to see the main reasons.</h2>
+    <p class="lead">Most tools hand you a number and ask you to trust it. Tap any area in BirdRisk and the card names what is driving the level there: a griffon vulture concentration, a wetland or reservoir nearby, a seabird colony, a landfill, power lines. When no single factor stands out, the card says so. The level is yours to judge, not just ours to assert.</p>
 
     <div class="receipt" role="img" aria-label="Example of the BirdRisk risk card: level Moderate, coordinates of the point, reasons griffon vulture concentration and wetland or reservoir nearby, and a link to the hourly trend.">
       <div class="r-head">
@@ -793,7 +794,7 @@
       </div>
       <dl>
         <dt>Why here</dt><dd>Griffon vulture concentration</dd>
-        <dt></dt><dd>Wetland or reservoir nearby</dd>
+        <dd>Wetland or reservoir nearby</dd>
         <dt>Through the day</dt><dd>Dawn · Day · Dusk · Night</dd>
       </dl>
       <p class="r-note">Example of the risk card, not a live reading.</p>
