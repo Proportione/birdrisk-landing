@@ -66,6 +66,7 @@ ROUTE_ENTRY = "Tap Route, then draw with your finger"
 # Limits the FAQ has to state, on the page and in its structured data copy.
 IN_THE_FAQ = [
     "they don't show whether one month carries more risk than another",
+    "only in the Spanish and Portuguese stores",
 ]
 
 JSON_LD = re.compile(
