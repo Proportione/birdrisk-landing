@@ -1,0 +1,4 @@
+Contact: mailto:info@proportione.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: es, en, pt
+Canonical: https://birdrisk.com/.well-known/security.txt
