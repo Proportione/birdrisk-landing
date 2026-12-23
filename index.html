@@ -1127,20 +1127,25 @@
       }
 
       btn.disabled = true; msg.textContent = ''; msg.className = 'form-msg';
-      // Count the vote client-side first — it's the source of truth for demand
-      // (server persistence of the email is best-effort on top).
-      track('country_vote', { country, has_email: !!emailRaw });
+      let saved = false;
       try {
-        await fetch(WAITLIST_URL, {
+        const res = await fetch(WAITLIST_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ country, email: emailRaw || null, hp, ts: PAGE_LOADED_AT }),
         });
-      } catch (_) { /* vote already counted client-side */ }
+        saved = res.ok;
+      } catch (_) { /* no network: saved stays false */ }
+      btn.disabled = false;
+      if (!saved) {
+        // Keep what the visitor typed so a retry is one tap.
+        msg.textContent = "We couldn't save it. Please try again."; msg.className = 'form-msg err'; return;
+      }
+      // Counted only once saved, so a retry is not a second vote.
+      track('country_vote', { country, has_email: !!emailRaw });
       msg.textContent = "Counted — your country is now in the tally. If you left an email, you'll hear from us the day BirdRisk covers it.";
       msg.className = 'form-msg ok';
       cform.reset();
-      btn.disabled = false;
     });
   }
 
