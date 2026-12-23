@@ -57,6 +57,7 @@ NOT_IN_THE_APPS = [
     (r"\breceipts?\b",         "no app shows a receipt for a reading"),
     (r"\bsketch\s+an\s+area\b", "no app reads the risk inside a drawn area"),
     (r"\blower\s+bound\b",     "no app flags a reading as a lower bound"),
+    (r"\b(dominant|single)\s+factor\b", "the apps list the main factors, they do not judge if one stands out"),
 ]
 
 # "Route" is the caption under the pencil in both apps.

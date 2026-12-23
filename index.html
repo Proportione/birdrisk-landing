@@ -351,7 +351,7 @@
   /* ── Alternating showcase ── */
   .showcase { padding: clamp(36px, 5vw, 72px) 0; }
   .showcase .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
-  .showcase.rev .copy { order: 2; }
+  .showcase.solo .wrap { grid-template-columns: 1fr; }
   .showcase .copy .tag { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--brand-accent); }
   .showcase .copy h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--brand-primary); letter-spacing: -0.02em; margin: 12px 0 14px; }
   .showcase .copy p { color: var(--ink-soft); font-size: 1.05rem; max-width: 44ch; }
@@ -466,7 +466,6 @@
     .trust { justify-content: flex-start; }
     .steps { grid-template-columns: 1fr; gap: 22px; }
     .showcase .wrap { grid-template-columns: 1fr; }
-    .showcase.rev .copy { order: 0; }
   }
 
   @media (max-width: 520px) {
@@ -546,7 +545,6 @@
   "keywords": "bird strike risk, bird strike aviation, wildlife hazard, VFR flight, general aviation, bird activity map",
   "screenshot": [
     "https://birdrisk.com/assets/flight-risk-madrid-1080.webp",
-    "https://birdrisk.com/assets/sat-risk-madrid-1080.webp",
     "https://birdrisk.com/assets/flight-pirineo-1080.webp"
   ],
   "operatingSystem": "Android and iOS 17.0 or later",
@@ -784,7 +782,7 @@
   <div class="wrap">
     <span class="tag">Not a black box</span>
     <h2>Tap any area to see the main reasons.</h2>
-    <p class="lead">Most tools hand you a number and ask you to trust it. Tap any area in BirdRisk and the card names what is driving the level there: a griffon vulture concentration, a wetland or reservoir nearby, a seabird colony, a landfill, power lines. When no single factor stands out, the card says so. The level is yours to judge, not just ours to assert.</p>
+    <p class="lead">Most tools hand you a number and ask you to trust it. Tap any area in BirdRisk and the card names what is driving the level there: a griffon vulture concentration, a wetland or reservoir nearby, a seabird colony, a landfill, power lines. The level is yours to judge, not just ours to assert.</p>
 
     <div class="reasons-card" role="img" aria-label="Example of the BirdRisk risk card: level Moderate, coordinates of the point, reasons griffon vulture concentration and wetland or reservoir nearby, and a link to the hourly trend.">
       <div class="r-head">
@@ -875,23 +873,12 @@
 </section>
 
 <!-- ───────── Showcase: risk by the hour ───────── -->
-<section class="showcase rev">
+<section class="showcase solo">
   <div class="wrap">
     <div class="copy">
       <span class="tag">Tap to understand</span>
       <h2>Tap a zone. Know why — and when.</h2>
       <p>Every risk area is explainable. Tap it to see the level, the coordinates and the main reasons — then open the hourly trend to see how it changes across dawn, day, dusk and night. On iPhone, aerodromes sit on the map too: tap one for its own risk trend through the day.</p>
-    </div>
-    <div class="visual media">
-      <div class="phone">
-        <span class="notch"></span>
-        <div class="screen">
-          <picture>
-            <source type="image/webp" srcset="/assets/sat-risk-madrid-540.webp 540w, /assets/sat-risk-madrid-1080.webp 1080w" sizes="(max-width: 820px) 262px, 262px" />
-            <img src="/assets/sat-risk-madrid-1080.webp" alt="BirdRisk on a satellite map: tapping a moderate-risk zone opens a panel with the risk level, coordinates, dominant factor and a 'View hourly trend' link" loading="lazy" decoding="async" width="1080" height="2347" />
-          </picture>
-        </div>
-      </div>
     </div>
   </div>
 </section>
