@@ -489,26 +489,26 @@
   @keyframes fillring { from { --p: 54; } to { --p: 82; } }
   @keyframes count { 0% { } 25% { } 50% { } 75% { } }
 
-  /* ── Evidence section (1.2.1: the receipt) ── */
+  /* ── Evidence section: the reasons card ── */
   .evidence { background: var(--brand-cream); }
   .evidence .tag { display: inline-block; }
-  .evidence .receipt {
+  .evidence .reasons-card {
     margin: 28px auto 0; max-width: 460px; text-align: left;
     background: var(--map-panel); color: #e2e8f0; border-radius: var(--radius);
     padding: 20px 22px; box-shadow: var(--shadow-device); font-family: var(--font-data);
   }
-  .evidence .receipt .r-head {
+  .evidence .reasons-card .r-head {
     display: flex; align-items: baseline; justify-content: space-between;
     gap: 12px; padding-bottom: 12px; margin-bottom: 12px;
     border-bottom: 1px solid rgba(226,232,240,.16);
   }
-  .evidence .receipt .r-level { font-size: 1.05rem; font-weight: 700; color: var(--risk-high-on-panel); letter-spacing: .02em; }
-  .evidence .receipt .r-scale { font-size: .74rem; color: #94a3b8; }
-  .evidence .receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
-  .evidence .receipt dt { font-size: .74rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
-  .evidence .receipt dd { margin: 0; font-size: .84rem; color: #e2e8f0; }
-  .evidence .receipt dd + dd { grid-column: 2; }
-  .evidence .receipt .r-note {
+  .evidence .reasons-card .r-level { font-size: 1.05rem; font-weight: 700; color: var(--risk-high-on-panel); letter-spacing: .02em; }
+  .evidence .reasons-card .r-scale { font-size: .74rem; color: #94a3b8; }
+  .evidence .reasons-card dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; }
+  .evidence .reasons-card dt { font-size: .74rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
+  .evidence .reasons-card dd { margin: 0; font-size: .84rem; color: #e2e8f0; }
+  .evidence .reasons-card dd + dd { grid-column: 2; }
+  .evidence .reasons-card .r-note {
     margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(226,232,240,.16);
     font-size: .76rem; color: #94a3b8; font-family: var(--font-ui);
   }
@@ -763,7 +763,7 @@
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg></div>
         <h3>Plan it on the ground</h3>
-        <p>Draw a route straight on the map with your finger — then add, move or remove waypoints until it matches your plan. BirdRisk colours each leg by bird-strike risk, by time of day and altitude band, from open bird-sighting, vulture-tracking and wetland data.</p>
+        <p>Tap Route, then draw with your finger straight on the map. Add, move or remove waypoints until it matches your plan. BirdRisk colours each leg by bird-strike risk, by time of day and altitude band, from open bird-sighting, vulture-tracking and wetland data.</p>
       </div>
       <div class="card">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg></div>
@@ -786,7 +786,7 @@
     <h2>Tap any area to see the main reasons.</h2>
     <p class="lead">Most tools hand you a number and ask you to trust it. Tap any area in BirdRisk and the card names what is driving the level there: a griffon vulture concentration, a wetland or reservoir nearby, a seabird colony, a landfill, power lines. When no single factor stands out, the card says so. The level is yours to judge, not just ours to assert.</p>
 
-    <div class="receipt" role="img" aria-label="Example of the BirdRisk risk card: level Moderate, coordinates of the point, reasons griffon vulture concentration and wetland or reservoir nearby, and a link to the hourly trend.">
+    <div class="reasons-card" role="img" aria-label="Example of the BirdRisk risk card: level Moderate, coordinates of the point, reasons griffon vulture concentration and wetland or reservoir nearby, and a link to the hourly trend.">
       <div class="r-head">
         <span class="r-level">MODERATE</span>
         <span class="r-scale">40.123 N, 3.700 W</span>

@@ -12,13 +12,20 @@ list that did not contain the words actually at fault ("wait", "re-time",
 "calmer window"). A guard that does not test what it claims to test is worse
 than no guard, so this one reports what it scanned.
 
-Only *visible text* is scanned: <style> and <script> are stripped first, so
-that CSS (`width: 50%`) and JS (`window.gtag`) cannot trigger or mask a hit.
+Advisory language is looked for in *visible text* only: <style> and <script>
+are stripped first, so that CSS (`width: 50%`) and JS (`window.gtag`) cannot
+trigger or mask a hit.
+
+It also guards what the site promises (issue #9). Claims no published app
+delivers are looked for in the whole file, structured data included, and the
+front page has to name the button that starts a route.
 
 Usage:  python3 tools/check-doctrine.py [file.html ...]     (default: *.html)
 Exit 0 = clean, 1 = violations found.
 """
 
+import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -44,18 +51,53 @@ FORBIDDEN = [
     (r"\bfind\s+the\s+\w+\s+window\b", "guides the pilot toward re-timing"),
 ]
 
+# Features no published app has. Drop a line once the apps in both stores show it:
+# "lower bound" comes back when they flag a missing hazard layer to the pilot.
+NOT_IN_THE_APPS = [
+    (r"\breceipts?\b",         "no app shows a receipt for a reading"),
+    (r"\bsketch\s+an\s+area\b", "no app reads the risk inside a drawn area"),
+    (r"\blower\s+bound\b",     "no app flags a reading as a lower bound"),
+]
+
+# "Route" is the caption under the pencil in both apps.
+ROUTE_ENTRY = "Tap Route, then draw with your finger"
+
+JSON_LD = re.compile(
+    r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.S | re.I)
 TAG = re.compile(r"<[^>]+>")
 DROP = re.compile(r"<(style|script)\b.*?</\1>", re.S | re.I)
 
 
-def visible_text(html: str) -> str:
+def visible_text(source: str) -> str:
     """Everything the reader actually sees — no CSS, no JS, no tags."""
-    return TAG.sub(" ", DROP.sub(" ", html))
+    return TAG.sub(" ", DROP.sub(" ", source))
+
+
+def check_promises(path: Path, source: str):
+    """Claims about the apps: none they don't deliver, and how to start a route."""
+    seen = " ".join(html.unescape(visible_text(source)).split())
+    hits, places = [], [seen, html.unescape(source)]
+    for block in JSON_LD.findall(source):
+        try:
+            places.append(json.dumps(json.loads(block), ensure_ascii=False))
+        except ValueError as error:
+            hits.append(("JSON-LD", "structured data is not valid JSON", str(error)))
+    for pattern, why in NOT_IN_THE_APPS:
+        for text in places:
+            m = re.search(pattern, text, re.I)
+            if m:
+                context = text[max(0, m.start() - 70):m.end() + 70]
+                hits.append((m.group(0), why, " ".join(context.split())))
+                break
+    if path.name == "index.html" and ROUTE_ENTRY not in seen:
+        hits.append((ROUTE_ENTRY, "missing: the page must say how to start a route", ""))
+    return hits
 
 
 def check(path: Path):
-    text = visible_text(path.read_text(encoding="utf-8"))
-    hits = []
+    source = path.read_text(encoding="utf-8")
+    text = visible_text(source)
+    hits = check_promises(path, source)
     for pattern, why in FORBIDDEN:
         for m in re.finditer(pattern, text, re.I):
             start, end = max(0, m.start() - 70), m.end() + 70
@@ -82,10 +124,10 @@ def main(argv):
             print(f"      …{context}…")
 
     print(f"\ndoctrine: scanned {len(targets)} file(s), "
-          f"{len(FORBIDDEN)} patterns, {total} violation(s)")
+          f"{len(FORBIDDEN) + len(NOT_IN_THE_APPS)} patterns, {total} violation(s)")
     if total:
         print("\nThe site informs; it does not advise. Describe what the app "
-              "SHOWS, not what the pilot should DO.")
+              "SHOWS today, not what the pilot should DO.")
         return 1
     return 0
 
