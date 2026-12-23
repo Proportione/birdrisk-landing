@@ -57,10 +57,17 @@ NOT_IN_THE_APPS = [
     (r"\breceipts?\b",         "no app shows a receipt for a reading"),
     (r"\bsketch\s+an\s+area\b", "no app reads the risk inside a drawn area"),
     (r"\blower\s+bound\b",     "no app flags a reading as a lower bound"),
+    (r"\b(dominant|single)\s+factor\b", "the apps list the main factors, they do not judge if one stands out"),
 ]
 
 # "Route" is the caption under the pencil in both apps.
 ROUTE_ENTRY = "Tap Route, then draw with your finger"
+
+# Limits the FAQ has to state, on the page and in its structured data copy.
+IN_THE_FAQ = [
+    "they don't show whether one month carries more risk than another",
+    "only in the Spanish and Portuguese stores",
+]
 
 JSON_LD = re.compile(
     r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.S | re.I)
@@ -89,8 +96,14 @@ def check_promises(path: Path, source: str):
                 context = text[max(0, m.start() - 70):m.end() + 70]
                 hits.append((m.group(0), why, " ".join(context.split())))
                 break
-    if path.name == "index.html" and ROUTE_ENTRY not in seen:
-        hits.append((ROUTE_ENTRY, "missing: the page must say how to start a route", ""))
+    if path.name == "index.html":
+        if ROUTE_ENTRY not in seen:
+            hits.append((ROUTE_ENTRY, "missing: the page must say how to start a route", ""))
+        faq = " ".join(t for t in places[2:] if '"FAQPage"' in t)
+        for phrase in IN_THE_FAQ:
+            for where, text in (("page", seen), ("structured data", faq)):
+                if phrase not in text:
+                    hits.append((phrase, f"missing from the FAQ ({where})", ""))
     return hits
 
 
