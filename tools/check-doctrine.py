@@ -19,7 +19,7 @@ trigger or mask a hit.
 It also guards what the site promises (issue #9). Claims no published app
 delivers are looked for in the whole file, structured data included, and the
 front page has to name the button that starts a route. The privacy claim and the
-mailbox that stopped being true are looked for the same way, so a
+mailboxes that stopped being true are looked for the same way, so a
 bare `mailto:` counts.
 
 Usage:  python3 tools/check-doctrine.py [file.html ...]     (default: *.html)
@@ -64,7 +64,7 @@ NOT_IN_THE_APPS = [
 
 # Contact and privacy statements that are false for the published apps.
 NOT_TRUE = [
-    (r"hello@birdrisk\.com",         "this mailbox does not receive mail"),
+    (r"(?:hello@birdrisk|info@proportione)\.com", "this mailbox does not receive mail from outside"),
     (r"\bstays\s+on\s+your\s+device", "the published apps send some positions to the server"),
 ]
 
