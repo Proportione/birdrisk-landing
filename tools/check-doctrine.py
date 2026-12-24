@@ -18,7 +18,9 @@ trigger or mask a hit.
 
 It also guards what the site promises (issue #9). Claims no published app
 delivers are looked for in the whole file, structured data included, and the
-front page has to name the button that starts a route.
+front page has to name the button that starts a route. The privacy claim and the
+mailboxes that stopped being true are looked for the same way, so a
+bare `mailto:` counts.
 
 Usage:  python3 tools/check-doctrine.py [file.html ...]     (default: *.html)
 Exit 0 = clean, 1 = violations found.
@@ -60,6 +62,12 @@ NOT_IN_THE_APPS = [
     (r"\b(dominant|single)\s+factor\b", "the apps list the main factors, they do not judge if one stands out"),
 ]
 
+# Contact and privacy statements that are false for the published apps.
+NOT_TRUE = [
+    (r"(?:hello@birdrisk|info@proportione)\.com", "this mailbox does not receive mail from outside"),
+    (r"\bstays\s+on\s+your\s+device", "the published apps send some positions to the server"),
+]
+
 # "Route" is the caption under the pencil in both apps.
 ROUTE_ENTRY = "Tap Route, then draw with your finger"
 
@@ -89,7 +97,7 @@ def check_promises(path: Path, source: str):
             places.append(json.dumps(json.loads(block), ensure_ascii=False))
         except ValueError as error:
             hits.append(("JSON-LD", "structured data is not valid JSON", str(error)))
-    for pattern, why in NOT_IN_THE_APPS:
+    for pattern, why in NOT_IN_THE_APPS + NOT_TRUE:
         for text in places:
             m = re.search(pattern, text, re.I)
             if m:
@@ -137,7 +145,7 @@ def main(argv):
             print(f"      …{context}…")
 
     print(f"\ndoctrine: scanned {len(targets)} file(s), "
-          f"{len(FORBIDDEN) + len(NOT_IN_THE_APPS)} patterns, {total} violation(s)")
+          f"{len(FORBIDDEN) + len(NOT_IN_THE_APPS) + len(NOT_TRUE)} patterns, {total} violation(s)")
     if total:
         print("\nThe site informs; it does not advise. Describe what the app "
               "SHOWS today, not what the pilot should DO.")
