@@ -18,7 +18,7 @@ trigger or mask a hit.
 
 It also guards what the site promises (issue #9). Claims no published app
 delivers are looked for in the whole file, structured data included, and the
-front page has to name the button that starts a route. The privacy claim and the
+front page has to lead to the new page and keep /privacy and /terms. The privacy claim and the
 mailboxes that stopped being true are looked for the same way, so a
 bare `mailto:` counts.
 
@@ -68,15 +68,6 @@ NOT_TRUE = [
     (r"\bstays\s+on\s+your\s+device", "the published apps send some positions to the server"),
 ]
 
-# "Route" is the caption under the pencil in both apps.
-ROUTE_ENTRY = "Tap Route, then draw with your finger"
-
-# Limits the FAQ has to state, on the page and in its structured data copy.
-IN_THE_FAQ = [
-    "they don't show whether one month carries more risk than another",
-    "only in the Spanish and Portuguese stores",
-]
-
 JSON_LD = re.compile(
     r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.S | re.I)
 TAG = re.compile(r"<[^>]+>")
@@ -88,8 +79,18 @@ def visible_text(source: str) -> str:
     return TAG.sub(" ", DROP.sub(" ", source))
 
 
+NEW_PAGE = "https://proportione.com/en/birdrisk/"
+FRONT_PAGE = [
+    (f'content="0; url={NEW_PAGE}"', "missing: the front page must lead to the new page"),
+    (f'rel="canonical" href="{NEW_PAGE}"', "missing: canonical must be the new page"),
+    (f'<a href="{NEW_PAGE}"', "missing: visible link for browsers that do not redirect"),
+    ('<a href="/privacy"', "missing: the published apps rely on /privacy"),
+    ('<a href="/terms"', "missing: the published apps rely on /terms"),
+]
+
+
 def check_promises(path: Path, source: str):
-    """Claims about the apps: none they don't deliver, and how to start a route."""
+    """Claims about the apps: none they don't deliver, and where the front page leads."""
     seen = " ".join(html.unescape(visible_text(source)).split())
     hits, places = [], [seen, html.unescape(source)]
     for block in JSON_LD.findall(source):
@@ -105,13 +106,11 @@ def check_promises(path: Path, source: str):
                 hits.append((m.group(0), why, " ".join(context.split())))
                 break
     if path.name == "index.html":
-        if ROUTE_ENTRY not in seen:
-            hits.append((ROUTE_ENTRY, "missing: the page must say how to start a route", ""))
-        faq = " ".join(t for t in places[2:] if '"FAQPage"' in t)
-        for phrase in IN_THE_FAQ:
-            for where, text in (("page", seen), ("structured data", faq)):
-                if phrase not in text:
-                    hits.append((phrase, f"missing from the FAQ ({where})", ""))
+        # The front page only sends visitors to the new page. The published apps link to
+        # /privacy and /terms, so both have to stay reachable from here.
+        for needed, why in FRONT_PAGE:
+            if needed not in source:
+                hits.append((needed, why, ""))
     return hits
 
 
